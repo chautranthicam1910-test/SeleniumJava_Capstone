@@ -1,6 +1,8 @@
 package com.automation.pages;
 
 import com.automation.core.BasePage;
+import com.automation.core.DriverManager;
+import com.automation.utils.LogUtils;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 
@@ -66,5 +68,11 @@ public class LoginPage extends BasePage {
     @Step("Get password error message")
     public String getPasswordErrorMessage() {
         return getText(msgPasswordError);
+    }
+
+    @Step("Get current URL")
+    public String getCurrentUrl() {
+        LogUtils.stepLog("Getting current URL");
+        return DriverManager.getDriver().getCurrentUrl();
     }
 }

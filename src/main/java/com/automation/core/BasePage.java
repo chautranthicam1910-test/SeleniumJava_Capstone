@@ -47,6 +47,14 @@ public class BasePage {
         return WaitUtils.waitForVisibility(locator).isDisplayed();
     }
 
+    protected boolean isDisappear(By locator) {
+
+        // Log the is displayed action for better traceability
+        LogUtils.stepLog("Waiting for element is disappeared: " + locator);
+
+        return WaitUtils.waitForDialogDisappear(locator);
+    }
+
     // Scroll to element
     protected void scrollToElement(By locator) {
         LogUtils.stepLog("Scrolling to element: " + locator);
@@ -68,6 +76,11 @@ public class BasePage {
         // 3. Wait for the clickable element (MUA VÉ or Play button) to be visible and click it
         WebElement clickElement = WaitUtils.waitForVisibility(clickLocator);
         clickElement.click();
+    }
+
+    public void waitForUrl(String expectedUrl) {
+        LogUtils.stepLog("Waiting for URL: " + expectedUrl);
+        WaitUtils.waitForUrl(expectedUrl);
     }
 
 }
