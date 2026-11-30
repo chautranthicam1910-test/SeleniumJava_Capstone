@@ -23,7 +23,7 @@ public class WaitUtils {
         );
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 
-        // Đọc thời gian làm chậm từ config.properties
+        // Implement slow motion if configured
         String slowMotion = ConfigReader.get("slow.motion.ms");
         if (slowMotion != null && Integer.parseInt(slowMotion) > 0) {
             try {

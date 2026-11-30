@@ -17,8 +17,8 @@ public class RegisterTest extends BaseTest {
     String password = RandomDataUtils.getRandomPassword();
     String fullName = RandomDataUtils.getRandomFullName();
 
-    @Test
-    @Step("Register with valid information")
+    @Test (description = "TC_01: Register with valid credentials")
+   // @Step("Register with valid information")
     public void registerSuccessfully() {
         navigationBar.clickRegister();
         registerPage.enterUsername(username);
@@ -36,8 +36,8 @@ public class RegisterTest extends BaseTest {
 
     }
 
-    @Test (dependsOnMethods = "registerSuccessfully")
-    @Step("Register with existing email")
+    @Test (dependsOnMethods = "registerSuccessfully", description = "TC_02: Register with existing email")
+  //  @Step("Register with existing email")
     public void registerWithExistingEmail() {
         navigationBar.clickRegister();
         registerPage.enterUsername(username);
