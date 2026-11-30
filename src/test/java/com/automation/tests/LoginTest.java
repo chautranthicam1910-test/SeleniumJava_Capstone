@@ -16,7 +16,7 @@ public class LoginTest extends BaseTest {
     private final LoginPage loginPage = new LoginPage();
     private final LoginFlow loginFlow = new LoginFlow();
 
-    @Test
+    @Test (description = "Login_01: Login with valid credentials")
     public void loginWithValidCredentials() {
         String username = (TestContext.registeredUsername != null) ?
                 TestContext.registeredUsername : TestData.VALID_USERNAME;
@@ -28,7 +28,7 @@ public class LoginTest extends BaseTest {
         AssertUtils.assertEquals(loginPage.getLoginSuccessMessage(), "Đăng nhập thành công");
     }
 
-    @Test
+    @Test (description = "Login_02: Login with invalid credentials")
     public void loginWithInvalidCredentials() {
         navigationBar.clickLogin();
         loginFlow.loginAsInvalidUser();
@@ -37,7 +37,7 @@ public class LoginTest extends BaseTest {
     }
 
 
-    @Test
+    @Test (description = "Login_03: Login with empty username")
     public void loginWithEmptyUsername() {
         navigationBar.clickLogin();
         loginFlow.loginWithEmptyUsername();
@@ -46,7 +46,7 @@ public class LoginTest extends BaseTest {
     }
 
 
-    @Test
+    @Test (description = "Login_04: Login with empty password")
     public void loginWithEmptyPassword() {
 
         navigationBar.clickLogin();

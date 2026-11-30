@@ -86,4 +86,44 @@ public class HomePage extends BasePage {
     }
 
 
-}
+    //Search section
+    private final By ddlMovie = By.xpath("//select[@name='film']");
+    private final By ddlCinema   = By.xpath("//select[@name='cinema']");
+    private final By ddlShowtime = By.xpath("//select[@name='date']");
+    private final By btnBuyTicket = By.xpath("//span[normalize-space()='MUA VÉ NGAY']");
+    private final By lblAlertTitle = By.id("swal2-title");
+    private final By btnConfirmAlert = By.xpath("//button[contains(text(),'Đã hiểu')]");
+
+
+    @Step("Select movie")
+    public void selectMovieFromDropdown(String movieName) {
+        selectByVisibleText(ddlMovie, movieName);
+
+    }
+
+    @Step("Select cinema branch")
+    public void selectCinemaBranchFromDropdown(String cinemaBranchName) {
+        selectByVisibleText(ddlCinema, cinemaBranchName);
+    }
+
+    @Step("Select showtime")
+    public void selectShowtimeFromDropdown() {
+        selectByIndex(ddlShowtime, 1);
+    }
+
+    @Step("Click 'Mua vé ngay'")
+    public void clickBuyTicket() {
+        click(btnBuyTicket);
+    }
+
+    @Step ("Get alert title")
+    public String getAlertTitle() {
+        return getText(lblAlertTitle);
+    }
+
+    @Step ("Click confirm button on alert")
+    public void clickConfirmAlert() {
+        click(btnConfirmAlert);
+    }
+
+    }

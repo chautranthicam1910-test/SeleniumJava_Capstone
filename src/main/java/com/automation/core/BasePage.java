@@ -3,11 +3,9 @@ package com.automation.core;
 import com.automation.utils.LogUtils;
 import com.automation.utils.WaitUtils;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-
-import static java.awt.SystemColor.text;
+import org.openqa.selenium.support.ui.Select;
 
 public class BasePage {
 
@@ -83,4 +81,17 @@ public class BasePage {
         WaitUtils.waitForUrl(expectedUrl);
     }
 
+    //Select dropdown option by visible text
+    protected void selectByVisibleText(By dropdownLocator, String optionText) {
+        LogUtils.stepLog("Selecting option '" + optionText + "' from dropdown: " + dropdownLocator);
+        WebElement dropdown = WaitUtils.waitForVisibility(dropdownLocator);
+        new Select(dropdown).selectByVisibleText(optionText);
+    }
+
+    //Select dropdown by index
+    protected void selectByIndex(By dropdownLocator, int index) {
+        LogUtils.stepLog("Selecting index '" + index + "' from dropdown: " + dropdownLocator);
+        WebElement dropdown = WaitUtils.waitForVisibility(dropdownLocator);
+        new Select(dropdown).selectByIndex(index);
+    }
 }

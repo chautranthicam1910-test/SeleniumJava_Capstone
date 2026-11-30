@@ -42,7 +42,7 @@ public class RegisterTest extends BaseTest {
     String registerdUsername = "user0311";
     String accountInvalidFormat = "1234@#$%";
 
-    @Test (priority = 1)
+    @Test (priority = 1, description = "TC_01: Register with valid credentials")
     @Step("Register with valid information")
     public void registerSuccessfully() {
         navigationBar.clickRegister();
@@ -61,7 +61,7 @@ public class RegisterTest extends BaseTest {
 
     }
 
-    @Test (priority = 2, dependsOnMethods = "registerSuccessfully")
+    @Test (priority = 2, dependsOnMethods = "registerSuccessfully", description = "TC_02: Register with existing email")
     @Step("Register with existing email")
     public void registerWithExistingEmail() {
         navigationBar.clickRegister();
