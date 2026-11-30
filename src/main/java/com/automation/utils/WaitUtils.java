@@ -35,4 +35,17 @@ public class WaitUtils {
 
         return element;
     }
+
+    public static boolean waitForDialogDisappear(By locator) {
+        WebDriverWait wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(Integer.parseInt(ConfigReader.get("timeout"))));
+        return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
+    public static void waitForUrl(String expectedUrl) {
+        WebDriverWait wait = new WebDriverWait(
+                DriverManager.getDriver(),
+                Duration.ofSeconds(Integer.parseInt(ConfigReader.get("timeout")))
+        );
+        wait.until(ExpectedConditions.urlToBe(expectedUrl));
+    }
 }
