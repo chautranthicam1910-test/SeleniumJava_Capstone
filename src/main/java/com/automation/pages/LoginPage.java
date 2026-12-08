@@ -18,6 +18,8 @@ public class LoginPage extends BasePage {
     private final By msgInvalidCredentials = By.xpath("//div[@class='MuiAlert-message']");
     private final By msgUsernameError = By.id("taiKhoan-helper-text");
     private final By msgPasswordError = By.id("matKhau-helper-text");
+    private final By btnLoginSuccessOk = By.cssSelector("button.swal2-confirm");
+    private final By popupContainer = By.cssSelector("div.swal2-container");
 
     @Step("Enter username: {username}")
     public void enterUsername(String username) {
@@ -48,7 +50,10 @@ public class LoginPage extends BasePage {
         click(lnkRegister);
     }
 
-
+    public void closeLoginSuccessPopup() {
+        click(btnLoginSuccessOk);
+        isDisappear(popupContainer); // wait for the popup to disappear
+    }
 
     @Step("Get login success message")
     public String getLoginSuccessMessage() {

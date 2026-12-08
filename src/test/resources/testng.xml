@@ -4,7 +4,7 @@
         <listener class-name="com.automation.listeners.TestListener"/>
     </listeners>
 
-    <test name="Register and Login Flow">
+    <test name="Register - Login - Logout Flow">
         <classes>
             <class name="com.automation.tests.RegisterTest">
                 <methods>
@@ -16,6 +16,11 @@
             <methods>
                 <include name="loginWithValidCredentials"/>
                 <include name="loginWithInvalidCredentials"/>
+            </methods>
+            </class>
+            <class name="com.automation.tests.LogoutTest">
+            <methods>
+                <include name="logoutSuccessfully"/>
             </methods>
             </class>
         </classes>

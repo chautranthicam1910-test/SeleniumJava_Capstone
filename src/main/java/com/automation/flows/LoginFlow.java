@@ -20,6 +20,7 @@ public class LoginFlow {
     @Step("Login with valid credentials")
     public void loginAsValidUser(String username, String password) {
         login(username, password);
+        loginPage.closeLoginSuccessPopup();
     }
 
     @Step ("Login with invalid credentials")
