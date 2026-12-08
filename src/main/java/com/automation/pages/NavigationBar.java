@@ -12,7 +12,8 @@ public class NavigationBar extends BasePage {
     private final By imgLogo = By.xpath("//img[@alt='Logo']");
     private final By lnkMovieSchedule = By.xpath("//h4[contains(text(),'Lịch Chiếu')]");
     private final By lnkTheater = By.xpath("//h4[contains(text(),'Cụm Rạp')]");
-
+    private final By lnkLogout = By.xpath("//h3[contains(text(),'Đăng xuất')]");
+    private final By lnkAccount = By.xpath("//a[@href='/account']");
     @Step("Open login screen")
     public void clickLogin() {
         click(lnkLogin);
@@ -22,6 +23,9 @@ public class NavigationBar extends BasePage {
     public void clickRegister() {
         click(lnkRegister);
     }
+
+    @Step("Click logout button")
+    public void clickLogout() {click(lnkLogout);}
 
     @Step("Open Movie Schedule screen")
     public void lnkMovieSchedule() {
@@ -46,5 +50,10 @@ public class NavigationBar extends BasePage {
     @Step("Open Theater screen")
     public void clickTheater() {
         click(lnkTheater);
+    }
+
+    @Step("Open Account screen")
+    public void clickAccount() {
+        click(lnkAccount);
     }
 }

@@ -3,6 +3,7 @@ package com.automation.core;
 import com.automation.utils.LogUtils;
 import com.automation.utils.WaitUtils;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
@@ -34,6 +35,12 @@ public class BasePage {
         LogUtils.stepLog("Getting text from element: " + locator);
 
         return WaitUtils.waitForVisibility(locator).getText();
+    }
+
+    //Get Attribute
+    protected String getAttribute(By locator, String attribute) {
+        LogUtils.stepLog("Getting attribute '" + attribute + "' from element: " + locator);
+        return WaitUtils.waitForVisibility(locator).getAttribute(attribute);
     }
 
     //Is Displayed
@@ -93,5 +100,16 @@ public class BasePage {
         LogUtils.stepLog("Selecting index '" + index + "' from dropdown: " + dropdownLocator);
         WebElement dropdown = WaitUtils.waitForVisibility(dropdownLocator);
         new Select(dropdown).selectByIndex(index);
+    }
+
+    //Clear and type text into an input field
+    protected void clearAndType(By locator, String text) {
+        LogUtils.stepLog("Clearing and typing '" + text + "' into element: " + locator);
+        WebElement element = WaitUtils.waitForVisibility(locator);
+        element.click();
+
+        Keys cmdCtrl = System.getProperty("os.name").toLowerCase().contains("mac") ? Keys.COMMAND : Keys.CONTROL;
+        element.sendKeys(Keys.chord(cmdCtrl, "a"), Keys.BACK_SPACE);
+        element.sendKeys(text);
     }
 }
