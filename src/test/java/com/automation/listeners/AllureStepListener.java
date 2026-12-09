@@ -13,6 +13,43 @@ import java.io.ByteArrayInputStream;
 
 public class AllureStepListener implements StepLifecycleListener {
 
+    private static final ThreadLocal<Boolean> screenshotTaken =
+            ThreadLocal.withInitial(() -> false);
+
+    public static void resetScreenshotState() {
+        screenshotTaken.set(false);
+    }
+
+    public static void clearScreenshotState() {
+        screenshotTaken.remove();
+    }
+
+    @Override
+    public void beforeStepStop(StepResult result) {
+        boolean stepFailed = result.getStatus() == Status.FAILED
+                || result.getStatus() == Status.BROKEN;
+
+        if (stepFailed && !screenshotTaken.get()) {
+            WebDriver driver = BaseTest.getStaticDriver();
+
+            if (driver != null) {
+                byte[] screenshot = ScreenshotUtils.takeScreenshot(driver);
+
+                Allure.addAttachment(
+                        "Step Failure Screenshot",
+                        "image/png",
+                        new ByteArrayInputStream(screenshot),
+                        ".png"
+                );
+
+                screenshotTaken.set(true);
+            }
+        }
+    }
+}
+
+/*public class AllureStepListener implements StepLifecycleListener {
+
     @Override
     public void beforeStepStop(StepResult result) {
 
@@ -29,4 +66,4 @@ public class AllureStepListener implements StepLifecycleListener {
             }
         }
     }
-}
+}*/

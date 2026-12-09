@@ -21,10 +21,6 @@ public class RegisterTest extends BaseTest {
     private final RegisterPage registerPage = new RegisterPage();
     private final LoginPage loginPage = new LoginPage();
     SoftAssert softAssert = new SoftAssert();
-//    String username = RandomDataUtils.getRandomUsername();
-//    String email = RandomDataUtils.getRandomEmail();
-//    String password = RandomDataUtils.getRandomPassword();
-//    String fullName = RandomDataUtils.getRandomFullName();
 
     private String username;
     private String email;

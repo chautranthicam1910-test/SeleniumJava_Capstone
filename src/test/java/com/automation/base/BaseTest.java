@@ -1,6 +1,7 @@
 package com.automation.base;
 
 import com.automation.core.DriverManager;
+import com.automation.listeners.AllureStepListener;
 import com.automation.listeners.TestListener;
 import com.automation.utils.ConfigReader;
 import com.automation.utils.ScreenshotUtils;
@@ -25,6 +26,8 @@ public class BaseTest {
 
     @BeforeMethod
     public void setUp() {
+        AllureStepListener.resetScreenshotState();
+
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         DriverManager.setDriver(driver);
@@ -33,8 +36,12 @@ public class BaseTest {
 
     @AfterMethod
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
+        try {
+            if (driver != null) {
+                driver.quit();
+            }
+        } finally {
+            AllureStepListener.clearScreenshotState();
         }
     }
 }

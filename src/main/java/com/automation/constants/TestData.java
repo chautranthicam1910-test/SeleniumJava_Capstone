@@ -17,5 +17,7 @@ public class TestData {
     public static final String DEFAULT_MOVIE = "AVATAR 2";
     public static final String CINEMA_BRAND = "cgv";
     public static final String CINEMA_BRANCH = "CGV - Golden Plaza";
+    public static final int PRICE_REGULAR = 75000;
+    public static final int PRICE_VIP = 90000;
 
 }

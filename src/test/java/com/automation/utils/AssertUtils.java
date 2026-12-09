@@ -17,10 +17,22 @@ public class AssertUtils {
         Assert.assertEquals(actual, expected);
     }
 
+    @Step("Verify message hiển thị: Expected [{expected}] - Actual [{actual}]")
+    public static void assertEquals(Object actual, Object expected, String message) {
+        LogUtils.info("Asserting equals -> Expected: [" + expected + "], Actual: [" + actual + "]");
+        Assert.assertEquals(actual, expected, message);
+    }
+
     @Step("Verify condition is True: {message}")
     public static void assertTrue(boolean condition, String message) {
         LogUtils.info("Asserting true -> " + message);
         Assert.assertTrue(condition, message);
+    }
+
+    @Step("Verify condition is False: {message}")
+    public static void assertFalse(boolean condition, String message) {
+        LogUtils.info("Asserting false -> " + message);
+        Assert.assertFalse(condition, message);
     }
 
     @Step("Verify message hiển thị: Expected [{expected}] - Actual [{actual}]")

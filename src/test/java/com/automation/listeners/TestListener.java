@@ -1,9 +1,15 @@
 package com.automation.listeners;
 
 import com.automation.base.BaseTest;
+import com.automation.core.DriverManager;
 import com.automation.utils.LogUtils;
+import com.automation.utils.ScreenshotUtils;
+import io.qameta.allure.Allure;
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
+
+import java.io.ByteArrayInputStream;
 
 
 public class TestListener implements ITestListener {
@@ -20,7 +26,7 @@ public class TestListener implements ITestListener {
         LogUtils.info("========== KẾT QUẢ [PASS]: " + result.getName() + " ==========");
     }
 
-    @Override
+    //@Override
     public void onTestFailure(ITestResult result) {
         // Log the failure of the test
 
