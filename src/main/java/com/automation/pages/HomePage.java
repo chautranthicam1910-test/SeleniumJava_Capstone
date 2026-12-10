@@ -32,6 +32,11 @@ public class HomePage extends BasePage {
         hoverAndClick(getMovieCard(movieName), getBtnBuyTicket(movieName));
     }
 
+    @Step("Open movie detail: {movieName}")
+    public void openMovieDetail(String movieName) {
+        click(getMovieCard(movieName));
+    }
+
     @Step ("Hover and Click Play Trailer for movie: {movieName}")
     public void clickPlayTrailer(String movieName) {
     hoverAndClick(getMovieCard(movieName), getBtnPlayTrailer(movieName));
