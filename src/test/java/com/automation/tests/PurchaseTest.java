@@ -3,15 +3,11 @@ package com.automation.tests;
 import com.automation.base.BaseTest;
 import com.automation.constants.TestData;
 import com.automation.flows.LoginFlow;
-import com.automation.pages.HomePage;
-import com.automation.pages.MovieDetailPage;
-import com.automation.pages.NavigationBar;
-import com.automation.pages.PurchasePage;
+import com.automation.flows.PurchaseFlow;
+import com.automation.pages.*;
 import com.automation.utils.AssertUtils;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.math.BigInteger;
 import java.util.List;
 
 public class PurchaseTest extends BaseTest {
@@ -20,6 +16,8 @@ public class PurchaseTest extends BaseTest {
     private final MovieDetailPage movieDetailPage = new MovieDetailPage();
     private final HomePage homePage = new HomePage();
     private final PurchasePage purchasePage = new PurchasePage();
+    private final PurchaseFlow purchaseFlow = new PurchaseFlow();
+    private final AccountPage accountPage = new AccountPage();
 
     @Test(priority = 1, description = "TC_01: User select a seat")
     public void testSelectASeat() {
@@ -127,5 +125,75 @@ public class PurchaseTest extends BaseTest {
         AssertUtils.assertEquals(actualTotalAfterDeselecting, expectedTotalAfterDeselecting, "Total should be zero after deselecting seats");
 
     }
+
+    //Booking
+
+    // Perform booking
+    private List<String> completeBookingAndVerify(int seatCount) {
+        AssertUtils.assertTrue(purchasePage.isPurchasePageDisplayed(), "(False: Purchase page is not displayed)");
+        List<String> selectedSeats = purchaseFlow.bookSeats(1);
+        AssertUtils.assertEquals(purchasePage.getBookingMessage(), "Đặt vé thành công", "(False: Booking message mismatch)");
+        purchasePage.clickConfirmBookingPopup();
+        return selectedSeats;
+    }
+
+    // Verify booking history in Account page
+    private void verifyBookingHistory(PurchasePage.BookingSummary summary, List<String> bookedSeats) {
+        String todayDate = java.time.LocalDate.now()
+                .format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+
+        navigationBar.clickAccount();
+        AssertUtils.assertTrue(accountPage.isBookingHistoryDisplayed(), "(False: Booking history is not displayed)");
+        AssertUtils.assertTrue(
+                accountPage.isBookingHistoryDisplayed(todayDate, summary.movie(), summary.cinema(), summary.room(), bookedSeats),
+                "(False: Booked tickets were not found in Booking History)"
+        );
+    }
+
+
+    @Test(priority = 4, description = "TC_04: Book ticket successfully via Movie Detail")
+    public void bookTicketViaMovieDetail() {
+        purchaseFlow.goToPurchasePageViaMovieDetail(TestData.DEFAULT_MOVIE);
+        PurchasePage.BookingSummary summary = purchasePage.getBookingSummary();
+        List<String> bookedSeats = completeBookingAndVerify(1);
+        verifyBookingHistory(summary, bookedSeats);
+    }
+
+    @Test(priority = 5, description = "TC_05: Book ticket successfully via HP Search")
+    public void bookTicketViaSearch() {
+        purchaseFlow.goToPurchasePageViaQuickSearch(TestData.DEFAULT_MOVIE, TestData.CINEMA_BRANCH);
+        PurchasePage.BookingSummary summary = purchasePage.getBookingSummary();
+        List<String> bookedSeats = completeBookingAndVerify(1);
+        verifyBookingHistory(summary, bookedSeats);
+    }
+
+    @Test(priority = 6, description = "TC_06: Book ticket successfully via HP Movie Section")
+    public void bookTicketViaMovieSection() {
+        purchaseFlow.goToPurchasePageViaMovieCard(TestData.DEFAULT_MOVIE);
+        PurchasePage.BookingSummary summary = purchasePage.getBookingSummary();
+        List<String> bookedSeats = completeBookingAndVerify(1);
+        verifyBookingHistory(summary, bookedSeats);
+    }
+
+    @Test(priority = 7, description = "TC_07: Book ticket successfully via HP Cinema Section")
+    public void bookTicketViaCinemaSection() {
+        purchaseFlow.goToPurchasePageViaCinemaSchedule(TestData.CINEMA_BRAND, TestData.CINEMA_BRANCH, TestData.DEFAULT_MOVIE);
+        PurchasePage.BookingSummary summary = purchasePage.getBookingSummary();
+        List<String> bookedSeats = completeBookingAndVerify(1);
+        verifyBookingHistory(summary, bookedSeats);
+    }
+
+
+    @Test(priority = 8, description = "TC_08: Click 'Xác nhận' button without selecting any seat")
+    public void confirmBookingWithoutSelectingSeat() {
+        purchaseFlow.goToPurchasePageViaMovieDetail(TestData.DEFAULT_MOVIE);
+        purchasePage.clickConfirmPurchase();
+        AssertUtils.assertEquals(purchasePage.getBookingMessage(), "Bạn chưa chọn ghế", "(False: Booking error message mismatch)");
+        purchasePage.clickUnderstandButton();
+
+    }
+
+
+
 
 }

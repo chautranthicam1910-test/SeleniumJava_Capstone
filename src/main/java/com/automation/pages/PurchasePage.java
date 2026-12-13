@@ -27,6 +27,9 @@ public class PurchasePage extends BasePage {
 
     private final Map<String, Long> selectedSeatPrices = new LinkedHashMap<>();
 
+
+
+
     private record SeatOption(String number, long price) {
     }
 
@@ -260,4 +263,71 @@ public class PurchasePage extends BasePage {
         }
         return selectedSeatNumbers;
     }
+
+
+    //Booking
+    private final By lblPopupTitle = By.id("swal2-title");
+    private final By btnConfirmBookingPopup = By.xpath("//button[contains(text(),'Đồng ý')]");
+    private final By btnUnderstand = By.xpath("//button[contains(text(),'Đã hiểu')]");
+
+    @Step("Click confirm booking Popup")
+    public void clickConfirmBookingPopup() {
+        click(btnConfirmBookingPopup);
+    }
+
+    @Step("Get booking message")
+    public String getBookingMessage() {
+        return getText(lblPopupTitle).trim();
+    }
+
+    @Step("Click confirm purchase")
+    public void clickConfirmPurchase() {
+        click(btnConfirmPurchase);
+
+    }
+
+    @Step("Click 'Đã hiểu' button on alert")
+    public void clickUnderstandButton() {
+        click(btnUnderstand);
+    }
+
+    @Step("Verify seat is marked as selected: {seatNo}")
+    public boolean areSeatsBooked(List<String> seatNumbers) {
+        for (String number : seatNumbers) {
+            By disabledSeat = By.xpath(
+                    "//p[normalize-space()='Đã đặt']/parent::div/parent::div"
+                            + "/preceding-sibling::div[1]"
+                            + "//button[@disabled and normalize-space()='" + number + "']"
+            );
+            if (!isDisplayed(disabledSeat)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    // Booking summary record
+    public record BookingSummary(
+            String movie,
+            String cinema,
+            String address,
+            String room,
+            String showtime
+    ) {}
+
+    @Step("Get booking summary details")
+    public BookingSummary getBookingSummary() {
+        return new BookingSummary(
+                getSummaryValue("Tên Phim:"),
+                getSummaryValue("Cụm Rạp:"),
+                getSummaryValue("Địa chỉ:"),
+                getSummaryValue("Rạp:"),
+                getSummaryValue("Ngày giờ chiếu:")
+        );
+    }
+
+
 }
+
+

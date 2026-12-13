@@ -27,5 +27,10 @@ public class DriverManager {
         }
     }
 
+    public static void refresh() {
+        if (DRIVER.get() != null) {
+            DRIVER.get().navigate().refresh();
+        }
+    }
 
 }
