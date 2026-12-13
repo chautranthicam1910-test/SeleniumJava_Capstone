@@ -45,3 +45,8 @@ bin/
 ### Allure & Test Outputs ###
 allure-results/
 screenshots/
+
+### Local Secrets & Config ###
+.env
+slack.properties
+

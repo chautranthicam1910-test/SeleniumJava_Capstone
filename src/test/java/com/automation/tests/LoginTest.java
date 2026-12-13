@@ -23,9 +23,10 @@ public class LoginTest extends BaseTest {
         String password = (TestContext.registeredPassword != null) ?
                 TestContext.registeredPassword : TestData.VALID_PASSWORD;
         navigationBar.clickLogin();
-        loginFlow.loginAsValidUser(username, password);
+        loginFlow.login(username, password);
         // verify login success message
         AssertUtils.assertEquals(loginPage.getLoginSuccessMessage(), "Đăng nhập thành công");
+
     }
 
     @Test (description = "Login_02: Login with invalid credentials")
@@ -33,7 +34,7 @@ public class LoginTest extends BaseTest {
         navigationBar.clickLogin();
         loginFlow.loginAsInvalidUser();
         //verify login error message
-        AssertUtils.assertEquals(loginPage.getLoginErrorMessage(), "Tài khoản hoặc mật khẩu không đúng");
+        AssertUtils.assertEquals(loginPage.getLoginErrorMessage(), "Tài khoản hoặc mật khẩu không đúng!");
     }
 
 

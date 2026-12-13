@@ -3,11 +3,7 @@ package com.automation.pages;
 import com.automation.core.BasePage;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.sql.DriverManager;
-import java.time.Duration;
+import java.util.List;
 
 public class AccountPage extends BasePage {
     private final By lblAccountSetting = By.xpath("//h1[contains(text(),'Cài đặt tài khoản chung')]"); // Replace with the actual locator
@@ -68,6 +64,11 @@ public class AccountPage extends BasePage {
     @Step("Verify account setting is displayed")
     public boolean isAccountSettingDisplayed() {
         return isDisplayed(lblAccountSetting);
+    }
+
+    @Step("Verify booking history is displayed")
+    public boolean isBookingHistoryDisplayed() {
+        return isDisplayed(lblBookingHistory);
     }
 
     @Step("Enter full name: ")
@@ -139,5 +140,31 @@ public class AccountPage extends BasePage {
             return false;
         }
     }
+
+    @Step("Verify booking history contains booked tickets for movie: {movieName}, seats: {seatNumbers}")
+    public boolean isBookingHistoryDisplayed(String bookingDate, String movieName, String cinemaBranch, String room, List<String> seatNumbers) {
+        scrollToElement(lblBookingHistory);
+
+        for (String seat : seatNumbers) {
+            // Bỏ số 0 ở đầu nếu web hiển thị "Ghế số:5" thay vì "Ghế số:05" (hoặc giữ nguyên tùy web)
+            String formattedSeat = String.valueOf(Integer.parseInt(seat));
+
+            By ticketItem = By.xpath(String.format(
+                    "//div[contains(@class, 'MuiGrid-grid-md-6')" +
+                            " and contains(., 'Ngày đặt: %s')" +
+                            " and contains(., 'Tên phim: %s')" +
+                            " and contains(., '%s')" +
+                            " and contains(., '%s')" +
+                            " and (contains(., 'Ghế số:%s') or contains(., 'Ghế số:%s'))]",
+                    bookingDate, movieName, cinemaBranch, room, seat, formattedSeat
+            ));
+
+            if (!isDisplayed(ticketItem)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
 
 }

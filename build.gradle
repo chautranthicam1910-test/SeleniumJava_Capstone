@@ -35,17 +35,17 @@ dependencies {
     testImplementation 'net.datafaker:datafaker:2.4.2'
 }
 
-test {
-    useTestNG()
-
-    // Clean up allure-results and screenshots before running tests
-    doFirst {
-        delete layout.buildDirectory.dir("allure-results")
-        delete layout.buildDirectory.dir("reports/allure-report")
-        delete layout.buildDirectory.dir("reports/allure-single")
-        delete "${projectDir}/allure-results"
-    }
-}
+//test {
+//    useTestNG()
+//
+//    // Clean up allure-results and screenshots before running tests
+//    doFirst {
+//        delete layout.buildDirectory.dir("allure-results")
+//        delete layout.buildDirectory.dir("reports/allure-report")
+//        delete layout.buildDirectory.dir("reports/allure-single")
+//        delete "${projectDir}/allure-results"
+//    }
+//}
 
 tasks.named("test") {
     finalizedBy("allureReport")
@@ -67,16 +67,18 @@ test {
     useTestNG()
 
     doFirst {
-        // Chỉ nạp file testng.xml khi không có bộ lọc chạy lẻ (--tests) từ IntelliJ hoặc Terminal
         if (filter.includePatterns.isEmpty() && filter.commandLineIncludePatterns.isEmpty()) {
             options.suites('src/test/resources/testng.xml')
         }
         delete layout.buildDirectory.dir("allure-results")
+        delete layout.buildDirectory.dir("reports/allure-report")
+        delete layout.buildDirectory.dir("reports/allure-single")
         delete "${projectDir}/allure-results"
     }
 
     finalizedBy 'allureReport'
 }
+
 
 
 //test {
